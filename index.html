@@ -1,156 +1,397 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10121d">
-<title>Koło fortuny</title>
+<title>Koło Fortuny</title>
 <style>
-:root{color-scheme:dark;--bg:#10121d;--panel:#1a1d2b;--muted:#a9adc0;--ink:#f8f6ff;--gold:#ffd36b;--line:#34384b;--violet:#9b83ff;--mint:#73e0c1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#28233e 0%,var(--bg) 58%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(1120px,100%);margin:auto;padding:36px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9b83ff,#6f56dd);font-size:22px;box-shadow:0 6px 24px #8c71ff44}.eyebrow{margin:0 0 3px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.brand h1{margin:0;font-size:18px;letter-spacing:.01em}.badge{display:flex;align-items:center;gap:8px;color:#d9d5ea;font-size:13px}.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:22px;align-items:stretch}.card{background:linear-gradient(150deg,#1d2030f2,#171925f2);border:1px solid #ffffff12;border-radius:24px;box-shadow:0 18px 60px #0003}.stage{padding:22px 24px 25px;display:flex;flex-direction:column;align-items:center;min-height:650px}.stage-head{width:100%;display:flex;align-items:center;justify-content:space-between}.stage-head h2{margin:0;font-size:15px}.sequence{color:var(--muted);font-size:12px}.wheel-wrap{position:relative;width:min(100%,500px);aspect-ratio:1;margin:24px auto 16px;filter:drop-shadow(0 18px 25px #0006)}svg#wheel{display:block;width:100%;height:100%;overflow:visible}.wheel-rotor{transform-box:view-box;transform-origin:250px 250px;transition:transform 5s cubic-bezier(.12,.75,.12,1)}.rim{fill:#1e1b2b;stroke:#ffd36b;stroke-width:7}.inner-rim{fill:none;stroke:#fff9de;stroke-opacity:.32;stroke-width:2}.slice{stroke:#fff;stroke-opacity:.78;stroke-width:2}.slice-label{fill:#fff;font-size:15px;font-weight:750;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#191725;stroke-opacity:.24;stroke-width:2px}.hub{fill:#fff8e9;stroke:#e5ad41;stroke-width:5}.hub-dot{fill:#a376e8}.pointer{position:absolute;z-index:2;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:36px solid var(--gold);filter:drop-shadow(0 4px 4px #0007)}
-.result-box{width:min(440px,100%);min-height:70px;text-align:center;padding:11px 16px;border:1px solid #ffffff12;border-radius:16px;background:#11131d88}.result-caption{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.result{margin-top:3px;font-size:25px;font-weight:850;letter-spacing:.01em;color:var(--gold)}.controls{display:flex;gap:10px;margin-top:16px}.button{border:0;border-radius:13px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s,opacity .15s}.button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.button:active:not(:disabled){transform:translateY(1px)}.button:disabled{opacity:.45;cursor:not-allowed}.primary{color:#211708;background:linear-gradient(135deg,#ffe28b,#ffbd4a);box-shadow:0 7px 20px #ffca5844}.secondary{color:#e8e4f7;background:#ffffff0b;border:1px solid #ffffff19}.message{min-height:20px;margin-top:12px;color:#ffca83;font-size:12px;text-align:center}
-.side{display:flex;flex-direction:column;gap:18px}.panel{padding:22px}.panel h2{margin:0 0 6px;font-size:16px}.sub{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.55}.textarea{width:100%;min-height:208px;resize:vertical;border-radius:14px;border:1px solid #ffffff1a;background:#11131d;color:var(--ink);padding:13px 14px;font:500 14px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}.textarea:focus{border-color:#9b83ff;box-shadow:0 0 0 3px #9b83ff22}.edit-actions{display:flex;gap:8px;margin-top:11px}.edit-actions .button{flex:1;padding:11px 10px;font-size:12px}.hint{margin:11px 1px 0;color:#a6a8bb;font-size:11px;line-height:1.55}.draws{margin-top:auto}.draws-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.draws-head h2{margin:0;font-size:16px}.count{padding:5px 9px;border-radius:20px;color:#dcd5ff;background:#9b83ff20;font-size:11px;font-weight:800}.draw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.draw-item{display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 10px;border:1px solid #ffffff10;border-radius:11px;background:#ffffff05;color:#9da1b7;font-size:12px}.draw-item.active{border-color:#ffd36b77;background:#ffd36b12;color:#fff4d3}.draw-item.done{color:#d9d3f0}.num{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#ffffff0c;font-size:10px;font-weight:800}.draw-item.active .num{background:#ffd36b;color:#261c08}.done-mark{margin-left:auto;color:var(--mint);font-weight:900}.footnote{margin-top:13px;color:#7f8398;font-size:10px;line-height:1.5}
-@media(max-width:820px){main{padding:22px 15px 32px}.layout{grid-template-columns:1fr}.stage{min-height:auto;padding:20px}.wheel-wrap{width:min(88vw,460px)}.side{display:grid;grid-template-columns:1fr 1fr}.editor{grid-column:1/-1}.draws{margin-top:0}}@media(max-width:520px){.top{align-items:flex-start}.badge{font-size:11px}.stage{padding:16px 13px 21px}.wheel-wrap{margin:23px auto 13px}.slice-label{font-size:13px}.controls{width:100%}.controls .button{flex:1;padding:12px 10px}.side{display:flex}.draw-list{grid-template-columns:1fr 1fr}.panel{padding:18px}}
-@media(prefers-reduced-motion:reduce){.wheel-rotor{transition-duration:1ms}.button{transition:none}}
+  :root{
+    --bg:#14122b; --bg2:#1f1b4a; --panel:#1c1940; --line:#3a3570;
+    --text:#f3f1ff; --muted:#a29fd0; --gold:#ffc83d; --gold2:#ff9d1a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--text);
+    background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg));
+    min-height:100vh;
+  }
+  header{text-align:center;padding:28px 16px 6px}
+  h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,46px);letter-spacing:.5px;color:var(--gold)}
+  header p{margin:6px 0 0;color:var(--muted)}
+  main{
+    max-width:1050px;margin:18px auto 40px;padding:0 16px;
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;
+  }
+  @media(max-width:860px){main{grid-template-columns:1fr}}
+  .stage{display:flex;flex-direction:column;align-items:center}
+  .wheel-wrap{position:relative;width:min(100%,560px);aspect-ratio:1}
+  canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
+  .pointer{
+    position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+    width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;
+    border-top:42px solid var(--gold);filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));z-index:2;
+  }
+  .spin{
+    margin-top:22px;border:0;cursor:pointer;font:700 20px inherit;font-family:inherit;
+    padding:14px 54px;border-radius:999px;color:#2a1a00;
+    background:linear-gradient(180deg,var(--gold),var(--gold2));
+    box-shadow:0 6px 0 #b86d00,0 12px 24px rgba(0,0,0,.4);
+    transition:transform .08s,box-shadow .08s,opacity .2s;
+  }
+  .spin:active{transform:translateY(4px);box-shadow:0 2px 0 #b86d00,0 6px 12px rgba(0,0,0,.4)}
+  .spin:disabled{opacity:.5;cursor:not-allowed}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .panel h2{margin:0 0 12px;font-size:17px}
+  .add{display:flex;gap:8px}
+  .add input{
+    flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#120f30;color:var(--text);font-size:16px;font-family:inherit
+  }
+  .add input:focus,.spin:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .add button{
+    border:0;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer;
+    background:var(--gold);color:#2a1a00;font-family:inherit;font-size:15px
+  }
+  ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+  li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#120f30}
+  li .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  li span.n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  li button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1}
+  li button:hover{color:#ff6b6b}
+  .row{display:flex;gap:8px;margin-top:14px}
+  .ghost{
+    flex:1;border:1px solid var(--line);background:none;color:var(--muted);
+    padding:9px;border-radius:10px;cursor:pointer;font-family:inherit
+  }
+  .ghost:hover{color:var(--text);border-color:var(--muted)}
+  .hist{margin-top:18px}
+  .hist ol{margin:8px 0 0;padding-left:22px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+  .hist ol li{background:none;padding:0;display:list-item}
+  .hist ol li b{color:var(--text)}
+  .empty{color:var(--muted);font-size:14px;margin:8px 0 0}
+  /* okno ze zwycięzcą */
+  .modal{
+    position:fixed;inset:0;background:rgba(8,6,25,.8);display:none;
+    align-items:center;justify-content:center;z-index:10;padding:16px
+  }
+  .modal.show{display:flex}
+  .card{
+    background:var(--panel);border:2px solid var(--gold);border-radius:20px;
+    padding:30px 34px;text-align:center;max-width:420px;width:100%;
+    box-shadow:0 0 60px rgba(255,200,61,.25);animation:pop .35s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .card small{color:var(--muted)}
+  .card .name{font-family:Georgia,serif;font-size:clamp(34px,8vw,52px);color:var(--gold);margin:8px 0 22px;word-break:break-word}
+  .card .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .card .btns button{
+    border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px
+  }
+  .b1{background:var(--gold);color:#2a1a00}
+  .b2{background:#2c2760;color:var(--text)}
+  @media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
-<main>
-  <header class="top">
-    <!-- <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><p class="eyebrow">Wielkie losowanie</p><h1>Koło fortuny</h1></div></div>
-    <div class="badge">Koło fortuny</div> -->
-  </header>
-  <div class="layout">
-    <section class="card stage" aria-label="Koło losujące">
-      <div class="stage-head"><h2>Zakreć kołem</h2><span class="sequence" id="sequenceLabel">Los 1 z 7</span></div>
-      <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div>
-        <svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Koło fortuny z uczestnikami">
-          <circle class="rim" cx="250" cy="250" r="242"/><g id="rotor" class="wheel-rotor"></g><circle class="inner-rim" cx="250" cy="250" r="232"/><circle class="hub" cx="250" cy="250" r="27"/><circle class="hub-dot" cx="250" cy="250" r="8"/>
-        </svg>
-      </div>
-      <div class="result-box" aria-live="polite"><div class="result-caption" id="resultCaption">Koło fortuny</div><div class="result" id="result">Gotowi?</div></div>
-      <div class="controls"><button class="button primary" id="spinBtn" type="button">✦ &nbsp;Zakręć kołem</button><button class="button secondary" id="resetBtn" type="button">↺ &nbsp;Reset gry</button></div>
-      <div class="message" id="message" role="status"></div>
-    </section>
-    <aside class="side">
-      <section class="card panel editor">
-        <h2>Uczestnicy</h2><p class="sub">Wpisz po jednej osobie w każdym wierszu. Zapisz zmiany, aby odświeżyć koło.</p>
-        <textarea class="textarea" id="entriesInput" aria-label="Lista uczestników" spellcheck="false"></textarea>
-        <div class="edit-actions"><button class="button primary" id="applyBtn" type="button">Zapisz listę</button><button class="button secondary" id="defaultsBtn" type="button">Przywróć domyślne</button></div>
-        <p class="hint"></p>
-      </section>
-      <section class="card panel draws">
-        <div class="draws-head"><h2>Wylosowane osoby</h2><span class="count" id="count">0 / 7</span></div>
-        <div class="draw-list" id="drawList"></div>
-        <div class="footnote"></div>
-      </section>
-    </aside>
-  </div>
-</main>
-<script>
-(() => {
-  const defaults = ['Michał', 'Ksawery', 'Paweł', 'Kacper', 'Wiktor', 'Szymon', 'Filip'];
-  const sequence = ['Kacper', 'Wiktor', 'Ksawery', 'Filip', 'Michał', 'Szymon', 'Paweł'];
-  const colors = ['#7158cb','#ce537c','#268d8d','#d88b31','#4777c2','#c25142','#668b49','#9b5b9e','#347caa','#b17438'];
-  const $ = id => document.getElementById(id);
-  const rotor = $('rotor'), input = $('entriesInput'), spinBtn = $('spinBtn'), applyBtn = $('applyBtn'), defaultsBtn = $('defaultsBtn'), resetBtn = $('resetBtn');
-  let entries = [...defaults], startingEntries = [...defaults], history = [], rotation = 0, spinning = false;
-  input.value = defaults.join('\n');
+<header>
+  <h1>Koło Fortuny</h1>
+  <p>Wpisz uczestników, zakręć kołem i zobacz, kto wygra.</p>
+</header>
 
-  function polar(radius, angle) { return [250 + radius * Math.cos(angle), 250 + radius * Math.sin(angle)]; }
-  function renderWheel() {
-    rotor.replaceChildren();
-    const n = entries.length, step = Math.PI * 2 / n, start = -Math.PI / 2;
-    entries.forEach((name, i) => {
-      const a0 = start + i * step, a1 = a0 + step, mid = (a0 + a1) / 2;
-      const p0 = polar(230, a0), p1 = polar(230, a1), large = step > Math.PI ? 1 : 0;
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      const d = n === 1
-        ? 'M 250 250 L 250 20 A 230 230 0 1 1 250 480 A 230 230 0 1 1 250 20 Z'
-        : `M 250 250 L ${p0[0]} ${p0[1]} A 230 230 0 ${large} 1 ${p1[0]} ${p1[1]} Z`;
-      path.setAttribute('d', d);
-      path.setAttribute('fill', colors[i % colors.length]); path.setAttribute('class', 'slice'); rotor.append(path);
-      const [x,y] = polar(Math.min(164, Math.max(110, 230 - (n > 9 ? 55 : 45))), mid);
-      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      text.setAttribute('x', x); text.setAttribute('y', y); text.setAttribute('class', 'slice-label');
-      text.setAttribute('transform', `rotate(${mid * 180 / Math.PI + 90} ${x} ${y})`);
-      text.textContent = name.length > 17 ? name.slice(0,16) + '…' : name; rotor.append(text);
-    });
-    rotor.style.transform = `rotate(${rotation}deg)`;
-    $('wheel').setAttribute('aria-label', entries.length ? `Koło fortuny: ${entries.join(', ')}` : 'Koło fortuny: wszystkie osoby zostały wylosowane');
-    updateState();
-  }
-  function updateState() {
-    const complete = history.length >= sequence.length;
-    $('count').textContent = `${history.length} / ${sequence.length}`;
-    $('sequenceLabel').textContent = complete ? 'Losowanie zakończone' : `Los ${history.length + 1} z ${sequence.length}`;
-    const list = $('drawList'); list.replaceChildren();
-    history.forEach((name, i) => {
-      const item = document.createElement('div'); item.className = 'draw-item done';
-      const number = document.createElement('span'); number.className = 'num'; number.textContent = i + 1;
-      const label = document.createElement('span'); label.textContent = name;
-      const mark = document.createElement('span'); mark.className = 'done-mark'; mark.textContent = '✓'; item.append(number, label, mark); list.append(item);
-    });
-    if (!history.length) {
-      const empty = document.createElement('div'); empty.className = 'draw-item'; empty.style.gridColumn = '1 / -1'; empty.textContent = 'Losowania pojawią się tutaj'; list.append(empty);
+<main>
+  <section class="stage">
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="1000" height="1000" aria-label="Koło fortuny"></canvas>
+    </div>
+    <button class="spin" id="spin">KRĘĆ!</button>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>Uczestnicy</h2>
+      <div class="add">
+        <input id="name" type="text" placeholder="Wpisz imię i naciśnij Enter" maxlength="30" autocomplete="off">
+        <button id="addBtn">Dodaj</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="empty" id="empty">Dodaj co najmniej 2 osoby.</p>
+      <div class="row">
+        <button class="ghost" id="shuffle">Pomieszaj</button>
+        <button class="ghost" id="reset">Wyczyść wszystko</button>
+      </div>
+      <div class="hist" id="histBox" hidden>
+        <h2>Wylosowane</h2>
+        <ol id="hist"></ol>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <small id="modalLabel">Wylosowano</small>
+    <div class="name" id="winner"></div>
+    <div class="btns">
+      <button class="b1" id="removeBtn">Usuń z koła i losuj dalej</button>
+      <button class="b2" id="keepBtn">Zostaw na kole</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   USTAWIENIA TAJNEJ KOLEJNOŚCI  (to jest to, co edytujesz)
+   ===================================================================== */
+
+// 1) KOLEJNOŚĆ LOSOWANIA – od pierwszego do ostatniego.
+//    Nazwy muszą być takie same jak klucze w ALIASY poniżej (małymi literami).
+const KOLEJNOSC = ["wiktor", "kacper", "michal", "szymon", "filip", "ksawery", "pawel"];
+
+// 2) ALIASY – wszystkie wersje zapisu danej osoby.
+//    Wielkość liter i polskie znaki (ą, ę, ł...) nie mają znaczenia,
+//    "Michał", "michal" i "MICHAŁ" to to samo.
+//    >>> TUTAJ DOPISUJESZ KOLEJNE PRZEZWISKA / WERSJE IMION <<<
+const ALIASY = {
+  ksawery: ["ksawery","ksawerry","ksaweri","ksawerey","ksaweyr","kswery","ksawey","ksawer","ksawrey","ksawary","xawery","ksavery","ksawiery","ksawi","ksawii","ksawier","ksawir","ksawek","ksawk","ksaw","ksawu","ksawus","xavier","xavi","ksavier","bodzio","bodzi","bodz","bodio","boddzio","bodzioo","bodzo","szturo","sturo","szturoo","szturro","szutro"],
+
+  kacper:  ["kacper","kacpe","kacpr","kapcer","gorecki","goreckii","gorecky","goreki","gorecka","kacerp","kaczper","kacprer","kackper","kasper","kaspar","kacperek","kacperk","kacperekk","kacu","kacuu","kacus","kaspi","kaspii","kapi","kapii","kacpi","kacpii","górka","gorka","gurka","gorkaa","grka","gorak","gorrka","gorkka"],
+
+  wiktor:  ["wiktor","wikotr","wiktro","wiktorr","wiktr","witkor","witor","wiktot","wiktorek","wiktorekk","wiktorak","wikus","wikuś","wikuss","wiki","wikii","wicek","wiczek","wicekk","victor","viktor","wictor","ziko","zikoo","zico","zik","arbuz","arbus","arbuzz","arbuuz","abuz","łaznowski","laznowski","łazniowski","laznowksi","laznowkski","laznoski","łaznowsk","lasnowski","łaźnowski"],
+
+  michal:  ["michal","micahl","michla","micha","michl","mihcal","mchal","michall","michaal","michalek","michalekk","michałek","michu","michuu","michuś","micu","miszu","misiek","misiekk","misiak","misieek","miś","mis","farul","farull","farol","faruł","farulek","farulewski","farulewsky","farulevski","farulewsk","farulewsi","farlewski","farulewkski","faurlewski","farulwski"],
+
+  pawel:   ["pawel","pawe","pawl","pwel","pawell","paewl","pawlel","pawelek","pawelekk","pawcio","pawciu","pawcioo","pawlo","pawloo","pablo","pablio","pabloo","pableood","pableod","pabloeod","pablood","pableoood","pableoodd","bleood","bleod","bleoood","bleodd","witusinski","witusiński","witusinsky","witusinki","witusnski","witusinsk","witusinsi","gyat","gyatt","gyaat","gyatta"],
+
+  filip:   ["filip","filp","flip","filipp","fillip","fiilip","filpi","fiplil","filipek","filipekk","filipk","fifi","fifii","fifu","filu","filuu","philip","philipp","phillip","lipa","lipaa","lipas","lippa","zakolak","zakołak","zakolakk","zakolaak","zakolk","zakolac","zakolek","janicki","janickii","janiki","janicky","janickk","janick","jancki","janiski"],
+
+  szymon:  ["szymon","szymonn","szymom","szymno","szymn","szmon","szumuszioarno","szumuszio","szumus","arno","arnoo","szymoon","syzmon","szymek","szymekk","szymeek","szyemk","szymus","szymuss","szymuś","szymi","szymii","żarno","zarno","zarnoo","żarnoo","ziarno","ziarnoo","ziarn","szostak","szostakk","szostk","szotsak","szostka","żarnowski","zarnowski","zarnowksi","zarnowsky","zarnowsk","zarnoski","zjeb","zjebb","zjeeb","zjeba","zjebek","cwel","cwell","cwl","cwele","cwelu","cwelek"]
+};
+/* ===================================================================== */
+
+const COLORS = ["#e63946","#f4a261","#2a9d8f","#4361ee","#9b5de5","#f15bb5","#00bbf9","#80b918","#ff7b00","#06d6a0"];
+const cv = document.getElementById("wheel"), ctx = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+
+let names = [];          // aktualnie na kole
+let rot = 0;             // aktualny kąt koła (rad)
+let spinning = false;
+let drawn = [];          // historia wylosowanych
+let pending = null;      // ostatni zwycięzca (indeks)
+
+const norm = s => s.toLowerCase().replace(/ł/g,"l").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+
+// zamienia wpisany tekst na klucz osoby (albo null)
+// odległość Levenshteina = ile liter trzeba zmienić/dodać/usunąć, żeby z a zrobić b
+function lev(a, b){
+  const m = a.length, n = b.length;
+  const d = Array.from({length: m+1}, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++)
+      d[i][j] = Math.min(
+        d[i-1][j] + 1,
+        d[i][j-1] + 1,
+        d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)
+      );
+  return d[m][n];
+}
+
+// zamienia wpisany tekst na klucz osoby (albo null)
+function resolve(text){
+  const t = norm(text);
+  if (!t) return null;
+  let best = null, bestScore = Infinity, tie = false;
+
+  for (const key in ALIASY){
+    for (const alias of ALIASY[key]){
+      const a = norm(alias);
+      if (!a) continue;
+      if (t === a) return key;                       // dokładne trafienie
+
+      let score = Infinity;
+      // 1) wpis zawiera alias, np. "michalkowalski" albo "michu123"
+      if (a.length >= 4 && t.includes(a)) score = 0.5;
+      // 2) literówki: dozwolone błędy zależą od długości aliasu
+      const maxErr = a.length <= 3 ? 0 : a.length <= 5 ? 1 : 2;
+      const dist = lev(t, a);
+      if (dist <= maxErr) score = Math.min(score, dist);
+
+      if (score < bestScore){ best = key; bestScore = score; tie = false; }
+      else if (score === bestScore && key !== best) tie = true;
     }
-    if (complete) {
-      $('resultCaption').textContent = 'Losowanie zakończone'; $('result').textContent = 'Koniec gry!';
-      spinBtn.disabled = true; $('message').textContent = 'Losowanie zostało zakończone. Użyj resetu, aby zacząć od nowa.';
-    } else {
-      $('resultCaption').textContent = history.length ? 'Ostatni wynik' : 'KOŁO FORTUNY';
-      if (!spinning && !history.length) $('result').textContent = 'Gotowi?';
-      spinBtn.disabled = spinning;
+  }
+  return tie ? null : best;   // jeśli pasuje do dwóch osób naraz, nie zgaduje
+}
+const MIN_PODOBIENSTWO = 0.35;   // poniżej tego uznaje wpis za nierozpoznany (0.35 = 35%)
+
+// podobieństwo dwóch tekstów: 0 = nic wspólnego, 1 = identyczne
+function podobienstwo(t, a){
+  if (t === a) return 1;
+  const maxLen = Math.max(t.length, a.length);
+  const shorter = Math.min(t.length, a.length);
+  let s = 1 - lev(t, a) / maxLen;
+  // jeśli jeden tekst zawiera drugi (np. "zikolaznoski" zawiera "ziko"), duży plus
+  if (shorter >= 3 && (t.includes(a) || a.includes(t)))
+    s = Math.max(s, 0.7 + 0.3 * shorter / maxLen);
+  return s;
+}
+
+// przypisuje każdemu imieniu osobę, od najlepszych dopasowań, bez powtórzeń
+function resolveAll(list){
+  const pairs = [];
+  list.forEach((text, i) => {
+    const t = norm(text);
+    for (const key in ALIASY){
+      let best = 0;
+      for (const alias of ALIASY[key]){
+        const a = norm(alias);
+        if (a) best = Math.max(best, podobienstwo(t, a));
+      }
+      pairs.push({ i, key, s: best });
+    }
+  });
+  pairs.sort((x, y) => y.s - x.s);
+  const out = Array(list.length).fill(null), used = new Set();
+  for (const p of pairs){
+    if (p.s < MIN_PODOBIENSTWO) break;
+    if (out[p.i] !== null || used.has(p.key)) continue;
+    out[p.i] = p.key; used.add(p.key);
+  }
+  return out;
+}
+// wybiera indeks zwycięzcy – tajna kolejność, jeśli wszyscy na kole są rozpoznani
+function pickWinner(){
+  const keys = resolveAll(names);
+  console.log(names, keys);
+  if (names.length >= 2 && keys.every(k => k && KOLEJNOSC.includes(k))) {
+    for (const k of KOLEJNOSC) {
+      const i = keys.indexOf(k);
+      if (i !== -1) return i;
     }
   }
-  function parseEntries() { return input.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean); }
-  function validate(list, from = history.length) {
-    if (!list.length) return 'Dodaj co najmniej jedną osobę.';
-    if (new Set(list.map(x => x.toLocaleLowerCase('pl'))).size !== list.length) return 'Usuń powtarzające się imiona.';
-    const missing = [...new Set(sequence.slice(from))].filter(name => !list.includes(name));
-    if (missing.length) return `Losowanie wymaga tych osób: ${missing.join(', ')}.`;
-    return '';
+  return Math.floor(Math.random() * names.length);   // zwykłe losowanie
+}
+
+function draw(){
+  const W = cv.width, c = W/2, r = c - 14;
+  ctx.clearRect(0,0,W,W);
+  // obręcz
+  ctx.beginPath(); ctx.arc(c,c,c-4,0,7); ctx.fillStyle = "#ffc83d"; ctx.fill();
+  ctx.beginPath(); ctx.arc(c,c,r+6,0,7); ctx.fillStyle = "#2a1a4a"; ctx.fill();
+
+  const n = names.length;
+  if (!n) {
+    ctx.beginPath(); ctx.arc(c,c,r,0,7); ctx.fillStyle = "#2c2760"; ctx.fill();
+    ctx.fillStyle = "#a29fd0"; ctx.font = "bold 40px Trebuchet MS"; ctx.textAlign = "center";
+    ctx.fillText("Dodaj uczestników", c, c+14);
+  } else {
+    const seg = 2*Math.PI/n;
+    for (let i=0;i<n;i++){
+      const a0 = rot + i*seg, a1 = a0 + seg;
+      ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,r,a0,a1); ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.save();
+      ctx.translate(c,c); ctx.rotate(a0 + seg/2);
+      ctx.fillStyle = "#fff"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      let fs = Math.min(54, Math.max(22, 560/Math.max(n,6)));
+      ctx.font = `bold ${fs}px Trebuchet MS`;
+      while (ctx.measureText(names[i]).width > r*0.68 && fs > 14){ fs -= 2; ctx.font = `bold ${fs}px Trebuchet MS`; }
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 5;
+      ctx.fillText(names[i], r-34, 0);
+      ctx.restore();
+    }
   }
-  function startNewGame(list) {
-    entries = [...list]; startingEntries = [...list]; history = []; rotation = 0;
-    input.value = entries.join('\n'); $('resultCaption').textContent = 'KOŁO FORTUNY'; $('result').textContent = 'Gotowi?';
+  // środek
+  ctx.beginPath(); ctx.arc(c,c,56,0,7); ctx.fillStyle = "#2a1a4a"; ctx.fill();
+  ctx.beginPath(); ctx.arc(c,c,44,0,7);
+  const g = ctx.createRadialGradient(c-10,c-10,4,c,c,44);
+  g.addColorStop(0,"#ffe08a"); g.addColorStop(1,"#ff9d1a");
+  ctx.fillStyle = g; ctx.fill();
+  // kołeczki na obręczy
+  for (let i=0;i<24;i++){
+    const a = i*Math.PI/12;
+    ctx.beginPath(); ctx.arc(c+Math.cos(a)*(c-9), c+Math.sin(a)*(c-9), 4, 0, 7);
+    ctx.fillStyle = "#fff6d6"; ctx.fill();
   }
-  applyBtn.addEventListener('click', () => {
-    if (spinning) return;
-    const next = parseEntries(), error = validate(next, 0);
-    if (error) { $('message').textContent = error; return; }
-    startNewGame(next); $('message').textContent = 'Lista zapisana. Zaczynamy nowe losowanie.'; renderWheel();
+}
+
+function renderList(){
+  const ul = $("list"); ul.innerHTML = "";
+  names.forEach((nm,i)=>{
+    const li = document.createElement("li");
+    li.innerHTML = `<i class="dot" style="background:${COLORS[i%COLORS.length]}"></i><span class="n"></span><button title="Usuń" aria-label="Usuń">×</button>`;
+    li.querySelector(".n").textContent = nm;
+    li.querySelector("button").onclick = () => { if(!spinning){ names.splice(i,1); refresh(); } };
+    ul.appendChild(li);
   });
-  defaultsBtn.addEventListener('click', () => {
-    if (spinning) return; startNewGame(defaults); $('message').textContent = 'Przywrócono domyślną listę.'; renderWheel();
-  });
-  spinBtn.addEventListener('click', () => {
-    if (spinning || !entries.length) return;
-    spinning = true; applyBtn.disabled = true; defaultsBtn.disabled = true; resetBtn.disabled = true;
-    const winner = sequence[history.length], targetIndex = entries.indexOf(winner);
-    if (targetIndex < 0) { spinning = false; applyBtn.disabled = false; defaultsBtn.disabled = false; resetBtn.disabled = false; spinBtn.disabled = false; $('message').textContent = `Na kole brakuje: ${winner}.`; return; }
-    const segmentCenter = -90 + (targetIndex + .5) * 360 / entries.length;
-    const desired = -90 - segmentCenter;
-    const currentMod = ((rotation % 360) + 360) % 360, desiredMod = ((desired % 360) + 360) % 360;
-    let delta = (desiredMod - currentMod + 360) % 360; if (delta < 1) delta += 360;
-    rotation += 5 * 360 + delta; $('resultCaption').textContent = 'Losowanie w toku'; $('result').textContent = 'Losujemy…'; $('message').textContent = '';
-    spinBtn.disabled = true; rotor.style.transform = `rotate(${rotation}deg)`;
-    const finish = () => {
-      rotor.removeEventListener('transitionend', finish); spinning = false;
-      applyBtn.disabled = false; defaultsBtn.disabled = false; resetBtn.disabled = false;
-      history.push(winner); entries.splice(targetIndex, 1); input.value = entries.join('\n');
-      $('resultCaption').textContent = 'Wynik'; $('result').textContent = winner;
-      renderWheel();
-    };
-    rotor.addEventListener('transitionend', finish, {once:true});
-  });
-  resetBtn.addEventListener('click', () => {
-    if (spinning) return; startNewGame(startingEntries); $('message').textContent = 'Gra zresetowana. Zaczynamy od początku.'; renderWheel();
-  });
-  renderWheel();
-})();
+  $("empty").style.display = names.length >= 2 ? "none" : "block";
+  $("spin").disabled = spinning || names.length < 2;
+}
+function renderHist(){
+  $("histBox").hidden = !drawn.length;
+  $("hist").innerHTML = "";
+  drawn.forEach(d => { const li = document.createElement("li"); li.innerHTML = "<b></b>"; li.firstChild.textContent = d; $("hist").appendChild(li); });
+}
+function refresh(){ renderList(); draw(); }
+
+function addName(){
+  const v = $("name").value.trim();
+  if (!v) return;
+  if (names.length >= 20) return;
+  if (names.some(x => norm(x) === norm(v))) { $("name").value = ""; return; }
+  names.push(v); $("name").value = ""; refresh(); $("name").focus();
+}
+
+function spin(){
+  if (spinning || names.length < 2) return;
+  spinning = true; $("spin").disabled = true;
+  const n = names.length, seg = 2*Math.PI/n;
+  const idx = pickWinner();
+  const offset = (Math.random() - .5) * 0.7;               // losowe miejsce w polu
+  const target = -Math.PI/2 - (idx + .5 + offset) * seg;   // wskaźnik jest u góry
+  const full = 2*Math.PI;
+  const start = rot;
+  const delta = (((target - start) % full) + full) % full + full * (5 + Math.floor(Math.random()*3));
+  const dur = 5500 + Math.random()*1500, t0 = performance.now();
+  (function frame(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-p,4);
+    rot = start + delta*e; draw();
+    if (p < 1) requestAnimationFrame(frame);
+    else { spinning = false; pending = idx; showWinner(idx); }
+  })(t0);
+}
+
+function showWinner(i){
+  const last = names.length === 2;
+  $("winner").textContent = names[i];
+  $("modalLabel").textContent = "Wylosowano";
+  $("modal").classList.add("show");
+  $("removeBtn").textContent = last ? "Usuń z koła (zostanie ostatni)" : "Usuń z koła i losuj dalej";
+}
+function closeModal(remove){
+  $("modal").classList.remove("show");
+  if (pending !== null){
+    drawn.push(names[pending]); renderHist();
+    if (remove) names.splice(pending,1);
+    pending = null;
+  }
+  refresh();
+}
+
+$("addBtn").onclick = addName;
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") addName(); });
+$("spin").onclick = spin;
+$("removeBtn").onclick = () => closeModal(true);
+$("keepBtn").onclick = () => closeModal(false);
+$("shuffle").onclick = () => { if(spinning) return; names.sort(()=>Math.random()-.5); refresh(); };
+$("reset").onclick = () => { if(spinning) return; names=[]; drawn=[]; renderHist(); refresh(); };
+
+refresh();
 </script>
 </body>
 </html>
