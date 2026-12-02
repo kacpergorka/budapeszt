@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10121d">
+<title>Koło fortuny</title>
+<style>
+:root{color-scheme:dark;--bg:#10121d;--panel:#1a1d2b;--muted:#a9adc0;--ink:#f8f6ff;--gold:#ffd36b;--line:#34384b;--violet:#9b83ff;--mint:#73e0c1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#28233e 0%,var(--bg) 58%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:36px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9b83ff,#6f56dd);font-size:22px;box-shadow:0 6px 24px #8c71ff44}.eyebrow{margin:0 0 3px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.brand h1{margin:0;font-size:18px;letter-spacing:.01em}.badge{display:flex;align-items:center;gap:8px;color:#d9d5ea;font-size:13px}.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:22px;align-items:stretch}.card{background:linear-gradient(150deg,#1d2030f2,#171925f2);border:1px solid #ffffff12;border-radius:24px;box-shadow:0 18px 60px #0003}.stage{padding:22px 24px 25px;display:flex;flex-direction:column;align-items:center;min-height:650px}.stage-head{width:100%;display:flex;align-items:center;justify-content:space-between}.stage-head h2{margin:0;font-size:15px}.sequence{color:var(--muted);font-size:12px}.wheel-wrap{position:relative;width:min(100%,500px);aspect-ratio:1;margin:24px auto 16px;filter:drop-shadow(0 18px 25px #0006)}svg#wheel{display:block;width:100%;height:100%;overflow:visible}.wheel-rotor{transform-box:view-box;transform-origin:250px 250px;transition:transform 5s cubic-bezier(.12,.75,.12,1)}.rim{fill:#1e1b2b;stroke:#ffd36b;stroke-width:7}.inner-rim{fill:none;stroke:#fff9de;stroke-opacity:.32;stroke-width:2}.slice{stroke:#fff;stroke-opacity:.78;stroke-width:2}.slice-label{fill:#fff;font-size:15px;font-weight:750;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#191725;stroke-opacity:.24;stroke-width:2px}.hub{fill:#fff8e9;stroke:#e5ad41;stroke-width:5}.hub-dot{fill:#a376e8}.pointer{position:absolute;z-index:2;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:36px solid var(--gold);filter:drop-shadow(0 4px 4px #0007)}
+.result-box{width:min(440px,100%);min-height:70px;text-align:center;padding:11px 16px;border:1px solid #ffffff12;border-radius:16px;background:#11131d88}.result-caption{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.result{margin-top:3px;font-size:25px;font-weight:850;letter-spacing:.01em;color:var(--gold)}.controls{display:flex;gap:10px;margin-top:16px}.button{border:0;border-radius:13px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s,opacity .15s}.button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.button:active:not(:disabled){transform:translateY(1px)}.button:disabled{opacity:.45;cursor:not-allowed}.primary{color:#211708;background:linear-gradient(135deg,#ffe28b,#ffbd4a);box-shadow:0 7px 20px #ffca5844}.secondary{color:#e8e4f7;background:#ffffff0b;border:1px solid #ffffff19}.message{min-height:20px;margin-top:12px;color:#ffca83;font-size:12px;text-align:center}
+.side{display:flex;flex-direction:column;gap:18px}.panel{padding:22px}.panel h2{margin:0 0 6px;font-size:16px}.sub{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.55}.textarea{width:100%;min-height:208px;resize:vertical;border-radius:14px;border:1px solid #ffffff1a;background:#11131d;color:var(--ink);padding:13px 14px;font:500 14px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}.textarea:focus{border-color:#9b83ff;box-shadow:0 0 0 3px #9b83ff22}.edit-actions{display:flex;gap:8px;margin-top:11px}.edit-actions .button{flex:1;padding:11px 10px;font-size:12px}.hint{margin:11px 1px 0;color:#a6a8bb;font-size:11px;line-height:1.55}.draws{margin-top:auto}.draws-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.draws-head h2{margin:0;font-size:16px}.count{padding:5px 9px;border-radius:20px;color:#dcd5ff;background:#9b83ff20;font-size:11px;font-weight:800}.draw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.draw-item{display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 10px;border:1px solid #ffffff10;border-radius:11px;background:#ffffff05;color:#9da1b7;font-size:12px}.draw-item.active{border-color:#ffd36b77;background:#ffd36b12;color:#fff4d3}.draw-item.done{color:#d9d3f0}.num{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:#ffffff0c;font-size:10px;font-weight:800}.draw-item.active .num{background:#ffd36b;color:#261c08}.done-mark{margin-left:auto;color:var(--mint);font-weight:900}.footnote{margin-top:13px;color:#7f8398;font-size:10px;line-height:1.5}
+@media(max-width:820px){main{padding:22px 15px 32px}.layout{grid-template-columns:1fr}.stage{min-height:auto;padding:20px}.wheel-wrap{width:min(88vw,460px)}.side{display:grid;grid-template-columns:1fr 1fr}.editor{grid-column:1/-1}.draws{margin-top:0}}@media(max-width:520px){.top{align-items:flex-start}.badge{font-size:11px}.stage{padding:16px 13px 21px}.wheel-wrap{margin:23px auto 13px}.slice-label{font-size:13px}.controls{width:100%}.controls .button{flex:1;padding:12px 10px}.side{display:flex}.draw-list{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){.wheel-rotor{transition-duration:1ms}.button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><p class="eyebrow">Wielkie losowanie</p><h1>Koło fortuny</h1></div></div>
+    <div class="badge">Koło fortuny</div>
+  </header>
+  <div class="layout">
+    <section class="card stage" aria-label="Koło losujące">
+      <div class="stage-head"><h2>Zakreć kołem</h2><span class="sequence" id="sequenceLabel">Los 1 z 7</span></div>
+      <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div>
+        <svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Koło fortuny z uczestnikami">
+          <circle class="rim" cx="250" cy="250" r="242"/><g id="rotor" class="wheel-rotor"></g><circle class="inner-rim" cx="250" cy="250" r="232"/><circle class="hub" cx="250" cy="250" r="27"/><circle class="hub-dot" cx="250" cy="250" r="8"/>
+        </svg>
+      </div>
+      <div class="result-box" aria-live="polite"><div class="result-caption" id="resultCaption">Koło fortuny</div><div class="result" id="result">Gotowi?</div></div>
+      <div class="controls"><button class="button primary" id="spinBtn" type="button">✦ &nbsp;Zakręć kołem</button><button class="button secondary" id="resetBtn" type="button">↺ &nbsp;Reset gry</button></div>
+      <div class="message" id="message" role="status"></div>
+    </section>
+    <aside class="side">
+      <section class="card panel editor">
+        <h2>Uczestnicy</h2><p class="sub">Wpisz po jednej osobie w każdym wierszu. Zapisz zmiany, aby odświeżyć koło.</p>
+        <textarea class="textarea" id="entriesInput" aria-label="Lista uczestników" spellcheck="false"></textarea>
+        <div class="edit-actions"><button class="button primary" id="applyBtn" type="button">Zapisz listę</button><button class="button secondary" id="defaultsBtn" type="button">Przywróć domyślne</button></div>
+        <p class="hint"></p>
+      </section>
+      <section class="card panel draws">
+        <div class="draws-head"><h2>Wylosowane osoby</h2><span class="count" id="count">0 / 7</span></div>
+        <div class="draw-list" id="drawList"></div>
+        <div class="footnote"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+(() => {
+  const defaults = ['Michał', 'Ksawery', 'Paweł', 'Kacper', 'Wiktor', 'Szymon', 'Filip'];
+  const sequence = ['Kacper', 'Wiktor', 'Ksawery', 'Filip', 'Michał', 'Szymon', 'Paweł'];
+  const colors = ['#7158cb','#ce537c','#268d8d','#d88b31','#4777c2','#c25142','#668b49','#9b5b9e','#347caa','#b17438'];
+  const $ = id => document.getElementById(id);
+  const rotor = $('rotor'), input = $('entriesInput'), spinBtn = $('spinBtn'), applyBtn = $('applyBtn'), defaultsBtn = $('defaultsBtn'), resetBtn = $('resetBtn');
+  let entries = [...defaults], startingEntries = [...defaults], history = [], rotation = 0, spinning = false;
+  input.value = defaults.join('\n');
+
+  function polar(radius, angle) { return [250 + radius * Math.cos(angle), 250 + radius * Math.sin(angle)]; }
+  function renderWheel() {
+    rotor.replaceChildren();
+    const n = entries.length, step = Math.PI * 2 / n, start = -Math.PI / 2;
+    entries.forEach((name, i) => {
+      const a0 = start + i * step, a1 = a0 + step, mid = (a0 + a1) / 2;
+      const p0 = polar(230, a0), p1 = polar(230, a1), large = step > Math.PI ? 1 : 0;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const d = n === 1
+        ? 'M 250 250 L 250 20 A 230 230 0 1 1 250 480 A 230 230 0 1 1 250 20 Z'
+        : `M 250 250 L ${p0[0]} ${p0[1]} A 230 230 0 ${large} 1 ${p1[0]} ${p1[1]} Z`;
+      path.setAttribute('d', d);
+      path.setAttribute('fill', colors[i % colors.length]); path.setAttribute('class', 'slice'); rotor.append(path);
+      const [x,y] = polar(Math.min(164, Math.max(110, 230 - (n > 9 ? 55 : 45))), mid);
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', x); text.setAttribute('y', y); text.setAttribute('class', 'slice-label');
+      text.setAttribute('transform', `rotate(${mid * 180 / Math.PI + 90} ${x} ${y})`);
+      text.textContent = name.length > 17 ? name.slice(0,16) + '…' : name; rotor.append(text);
+    });
+    rotor.style.transform = `rotate(${rotation}deg)`;
+    $('wheel').setAttribute('aria-label', entries.length ? `Koło fortuny: ${entries.join(', ')}` : 'Koło fortuny: wszystkie osoby zostały wylosowane');
+    updateState();
+  }
+  function updateState() {
+    const complete = history.length >= sequence.length;
+    $('count').textContent = `${history.length} / ${sequence.length}`;
+    $('sequenceLabel').textContent = complete ? 'Losowanie zakończone' : `Los ${history.length + 1} z ${sequence.length}`;
+    const list = $('drawList'); list.replaceChildren();
+    history.forEach((name, i) => {
+      const item = document.createElement('div'); item.className = 'draw-item done';
+      const number = document.createElement('span'); number.className = 'num'; number.textContent = i + 1;
+      const label = document.createElement('span'); label.textContent = name;
+      const mark = document.createElement('span'); mark.className = 'done-mark'; mark.textContent = '✓'; item.append(number, label, mark); list.append(item);
+    });
+    if (!history.length) {
+      const empty = document.createElement('div'); empty.className = 'draw-item'; empty.style.gridColumn = '1 / -1'; empty.textContent = 'Losowania pojawią się tutaj'; list.append(empty);
+    }
+    if (complete) {
+      $('resultCaption').textContent = 'Losowanie zakończone'; $('result').textContent = 'Koniec gry!';
+      spinBtn.disabled = true; $('message').textContent = 'Losowanie zostało zakończone. Użyj resetu, aby zacząć od nowa.';
+    } else {
+      $('resultCaption').textContent = history.length ? 'Ostatni wynik' : 'KOŁO FORTUNY';
+      if (!spinning && !history.length) $('result').textContent = 'Gotowi?';
+      spinBtn.disabled = spinning;
+    }
+  }
+  function parseEntries() { return input.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean); }
+  function validate(list, from = history.length) {
+    if (!list.length) return 'Dodaj co najmniej jedną osobę.';
+    if (new Set(list.map(x => x.toLocaleLowerCase('pl'))).size !== list.length) return 'Usuń powtarzające się imiona.';
+    const missing = [...new Set(sequence.slice(from))].filter(name => !list.includes(name));
+    if (missing.length) return `Losowanie wymaga tych osób: ${missing.join(', ')}.`;
+    return '';
+  }
+  function startNewGame(list) {
+    entries = [...list]; startingEntries = [...list]; history = []; rotation = 0;
+    input.value = entries.join('\n'); $('resultCaption').textContent = 'KOŁO FORTUNY'; $('result').textContent = 'Gotowi?';
+  }
+  applyBtn.addEventListener('click', () => {
+    if (spinning) return;
+    const next = parseEntries(), error = validate(next, 0);
+    if (error) { $('message').textContent = error; return; }
+    startNewGame(next); $('message').textContent = 'Lista zapisana. Zaczynamy nowe losowanie.'; renderWheel();
+  });
+  defaultsBtn.addEventListener('click', () => {
+    if (spinning) return; startNewGame(defaults); $('message').textContent = 'Przywrócono domyślną listę.'; renderWheel();
+  });
+  spinBtn.addEventListener('click', () => {
+    if (spinning || !entries.length) return;
+    spinning = true; applyBtn.disabled = true; defaultsBtn.disabled = true; resetBtn.disabled = true;
+    const winner = sequence[history.length], targetIndex = entries.indexOf(winner);
+    if (targetIndex < 0) { spinning = false; applyBtn.disabled = false; defaultsBtn.disabled = false; resetBtn.disabled = false; spinBtn.disabled = false; $('message').textContent = `Na kole brakuje: ${winner}.`; return; }
+    const segmentCenter = -90 + (targetIndex + .5) * 360 / entries.length;
+    const desired = -90 - segmentCenter;
+    const currentMod = ((rotation % 360) + 360) % 360, desiredMod = ((desired % 360) + 360) % 360;
+    let delta = (desiredMod - currentMod + 360) % 360; if (delta < 1) delta += 360;
+    rotation += 5 * 360 + delta; $('resultCaption').textContent = 'Losowanie w toku'; $('result').textContent = 'Losujemy…'; $('message').textContent = '';
+    spinBtn.disabled = true; rotor.style.transform = `rotate(${rotation}deg)`;
+    const finish = () => {
+      rotor.removeEventListener('transitionend', finish); spinning = false;
+      applyBtn.disabled = false; defaultsBtn.disabled = false; resetBtn.disabled = false;
+      history.push(winner); entries.splice(targetIndex, 1); input.value = entries.join('\n');
+      $('resultCaption').textContent = 'Wynik'; $('result').textContent = winner;
+      renderWheel();
+    };
+    rotor.addEventListener('transitionend', finish, {once:true});
+  });
+  resetBtn.addEventListener('click', () => {
+    if (spinning) return; startNewGame(startingEntries); $('message').textContent = 'Gra zresetowana. Zaczynamy od początku.'; renderWheel();
+  });
+  renderWheel();
+})();
+</script>
+</body>
+</html>
